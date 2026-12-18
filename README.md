@@ -2,6 +2,7 @@
 
 **Spatial-Depth Double Dissociation and Unembedding Decomposition of Cross-Model Latent Alignment**
 
+[![Technical Report PDF](https://img.shields.io/badge/Technical%20Report-PDF-b31b1b.svg)](https://github.com/Easton570/platos-blind-spot/releases/latest/download/platos_blind_spot_report.pdf)
 [![Open Main 4-Pair Notebook in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Easton570/platos-blind-spot/blob/main/colab/platos_key_v3_paper_upgrade.ipynb)
 [![Open Fast 3B Notebook in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Easton570/platos-blind-spot/blob/main/colab/platos_key_v3_4th_dir_fast.ipynb)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
@@ -48,7 +49,9 @@ Using strictly **100% Answer-Disjoint** splits ($n = 114\text{--}300$ target ans
 
 ---
 
-## Reproducibility
+## Technical Report & Reproducibility
+
+- **Compiled Technical Report (PDF, 10 pages):** [Download `platos_blind_spot_report.pdf`](https://github.com/Easton570/platos-blind-spot/releases/latest/download/platos_blind_spot_report.pdf) (built cleanly from [`paper/main.tex`](paper/main.tex) with true vector PDF figures).
 
 Everything runs end-to-end on a **free Google Colab T4 GPU (15 GB VRAM)** using open Apache-2.0 checkpoints (`Qwen/Qwen2.5-0.5B`, `Qwen/Qwen2.5-3B`, `HuggingFaceTB/SmolLM2-360M`, `HuggingFaceTB/SmolLM2-1.7B`) with zero model training.
 
