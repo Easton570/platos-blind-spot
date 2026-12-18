@@ -1,0 +1,35 @@
+name: Build Technical Report PDF
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "paper/**"
+      - ".github/workflows/build-paper.yml"
+
+jobs:
+  build-pdf:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Compile LaTeX manuscript (pdflatex + bibtex)
+        uses: xu-cheng/latex-action@v3
+        with:
+          working_directory: paper
+          root_file: main.tex
+          args: -pdf -interaction=nonstopmode -file-line-error
+
+      - name: Rename compiled PDF
+        run: cp paper/main.pdf paper/platos_blind_spot_report.pdf
+
+      - name: Upload compiled PDF and build log
+        uses: actions/upload-artifact@v4
+        with:
+          name: platos-blind-spot-report
+          path: |
+            paper/platos_blind_spot_report.pdf
+            paper/main.log
+          retention-days: 30
