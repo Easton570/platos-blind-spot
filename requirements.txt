@@ -1,0 +1,7 @@
+# Minimal local analysis dependencies (GPU experiments run on Google Colab T4)
+numpy>=1.26
+scipy>=1.11
+matplotlib>=3.8
+# For running Colab notebooks locally on GPU:
+# torch>=2.2
+# transformers>=4.45

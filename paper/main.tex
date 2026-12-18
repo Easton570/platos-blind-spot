@@ -1,0 +1,312 @@
+\documentclass{article}
+\usepackage[preprint]{colm2026_conference}
+
+\usepackage{microtype}
+\usepackage{hyperref}
+\usepackage{url}
+\def\UrlBreaks{\do\/\do-}
+\usepackage{booktabs}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{multirow}
+\usepackage{lineno}
+\usepackage[font=footnotesize,labelfont=bf,skip=5pt]{caption}
+
+\definecolor{citecolor}{HTML}{0071BC}
+\hypersetup{colorlinks=true, citecolor=citecolor, linkcolor=citecolor, urlcolor=citecolor}
+
+\newcommand{\qwenS}{\texttt{Qwen2.5-0.5B}}
+\newcommand{\smolS}{\texttt{SmolLM2-360M}}
+\newcommand{\qwenL}{\texttt{Qwen2.5-3B}}
+\newcommand{\smolL}{\texttt{SmolLM2-1.7B}}
+\newcommand{\selfswap}{\texttt{Self-swap}}
+\newcommand{\wu}{W_U}
+
+\title{Static Similarity Is Circuit-Blind: Spatial-Depth Double Dissociation and Unembedding Decomposition of Cross-Model Latent Alignment}
+
+\author{Easton \\
+Independent Research Note \\
+\texttt{https://github.com/Easton570/platos-blind-spot}
+}
+
+\begin{document}
+
+\ifcolmsubmission
+\linenumbers
+\fi
+
+\maketitle
+\lhead{Technical Report \textbar{} Working Draft}
+
+\begin{abstract}
+The Platonic Representation Hypothesis posits that independently trained neural models converge toward a shared relational geometry, commonly evaluated via static similarity metrics such as Mutual $k$-Nearest Neighbors (mKNN), Linear CKA, Debiased CKA, and Representational Similarity Analysis (RSA). Yet causal activation-transplantation studies (\emph{Plato's Key}) reveal a paradox: closed-form orthogonal Procrustes rotation transfers factual keys across frozen language models at mid-layers, but collapses at mKNN-optimal late layers. Across four cross-family directed pairs spanning \texttt{Qwen2.5} and \texttt{SmolLM2} in both directions and a $6\times$ parameter jump (360M--0.5B to 1.7B--3B), we establish three findings. First, sweeping both the \emph{subject token} and the \emph{final prompt token} uncovers a universal \textbf{spatial-depth double dissociation} (X-curve) crossing tightly at 75--81\% depth: mid-layer subject transfer scales to 47.5\% before dropping to 0.0\% past $\sim$83\% depth, whereas final-token transfer stays at 0.0\% through mid-layers before surging to 82.0--91.8\%. Second, \textbf{all four static geometric metrics fail symmetrically}: 15/16 final-token metric peaks yield 0.0\% transfer despite CKA and RSA reaching 0.97--0.99 on shared prompt syntax, and all four peak too late at the subject token on retired semantic fossils, while within-model \selfswap{} tracks cross-model transfer at $\rho = +0.83$ to $+0.999$ ($p < 10^{-6}$). Third, 100\% answer-disjoint splits and a pure static unembedding rotation ($R_{\wu}$) separate pre-unembedding mid-layer entity alignment from late final-token alignment, where hidden-state rotation generalizes to 39.5--64.0\% of strictly unseen target answers (0.0\% controls) and exceeds pure $R_{\wu}$ by $+16$ to $+60$ percentage points.
+\end{abstract}
+
+\section{Introduction}
+\label{sec:intro}
+
+A central question in representation learning is whether independently trained neural models converge toward an interchangeable internal world model. \citet{huh2024platonic} formalized this idea as the \emph{Platonic Representation Hypothesis} (PRH), evaluating cross-model and cross-modal convergence mainly through static geometric metrics over fixed stimulus sets. Standard choices include Mutual $k$-Nearest Neighbors (mKNN), Centered Kernel Alignment (CKA; \citealp{kornblith2019cka}), and Representational Similarity Analysis (RSA; \citealp{kriegeskorte2008rsa}). Subsequent calibration studies showed that naive global similarity is sensitive to width, depth, and sampling protocols, whereas local neighborhood alignment remains more stable \citep{groger2026aristotelian}.
+
+To test whether representational similarity implies operational compatibility, \citet{cheng2026platoskey} introduced \emph{Plato's Key}: transplanting a frozen donor model's hidden state at the final token of a subject into a frozen recipient model via a single closed-form orthogonal Procrustes rotation and scalar rescale. Reproducing this setup on sub-2B models, \citet{parfenov2026small} exposed a sharp paradox: choosing swap layers by maximizing PRH's mKNN metric selects deep layers ($\sim$85\% depth) where cross-model swap accuracy collapses to 0--2\%, even though mid-layers reach 31--38\%.
+
+This paradox raises three questions that remain unresolved by prior audits:
+\begin{enumerate}
+    \item \textbf{Circuit timing:} Why does subject-token transplantation collapse right where mKNN peaks, and does this transition hold bidirectionally across families and parameter scales?
+    \item \textbf{Metric generality:} Is layer-selection failure specific to local mKNN, or do \emph{all} major static geometric metrics (including global Linear CKA, finite-sample Debiased CKA \citep{song2012hsic}, and rank-based RSA) share a structural blind spot across autoregressive circuits?
+    \item \textbf{Semantics vs.\ unembedding:} When transplantation shifts to the final prompt token in late layers and exceeds 80\% accuracy, does it capture cross-model concept alignment, or merely recurring answer memorization and static output-vocabulary alignment ($\wu$)?
+\end{enumerate}
+
+Guided by mechanistic interpretability showing that autoregressive transformers enrich subject attributes in early-to-mid MLPs and copy answers to the final prompt token via late attention heads \citep{elhage2021framework,meng2022rome,geva2023dissecting}, we perform a four-direction causal and geometric audit across \texttt{Qwen2.5} \citep{qwen2024qwen25} and \texttt{SmolLM2} \citep{allal2025smollm2} spanning 360M to 3B parameters. Our contributions are threefold:
+\begin{itemize}
+    \item \textbf{Universal spatial-depth double dissociation:} Across all four directed pairs with strictly separated subject and final prompt tokens, Procrustes transfer forms a conserved X-shaped handoff at 75.0--81.2\% depth, where subject transfer drops to 0.0\% alongside within-model \selfswap{} while final-token transfer jumps from 0.0\% to 82.0--91.8\% (Section~\ref{sec:res_xcurve}).
+    \item \textbf{Symmetric failure across all four static metrics:} We demonstrate that mKNN, Linear CKA, Debiased CKA, and RSA all fail symmetrically. They peak too late at the subject token on \emph{retired semantic fossils} and too early at the final token, where 15/16 peaks give 0.0\% transfer despite CKA and RSA reaching 0.97--0.99 on \emph{shared template syntax} (Section~\ref{sec:res_metrics}).
+    \item \textbf{Quantitative unembedding decomposition:} Using strictly answer-disjoint splits and a zero-hidden-state pure unembedding rotation ($R_{\wu}$), we separate pre-unembedding mid-layer entity alignment from late-layer contextual and vocabulary alignment (Section~\ref{sec:res_unembed}).
+\end{itemize}
+
+\section{Method}
+\label{sec:method}
+
+\subsection{Activation Transplantation}
+\label{sec:method_procrustes}
+
+Let $M_A$ (donor, $L_A$ layers, hidden dimension $d_A$) and $M_B$ (recipient, $L_B$ layers, hidden dimension $d_B$) be two frozen causal language models. For a factual prompt $p_i$ with subject $s_i$ and ground-truth answer $a_i$ (e.g., \emph{``Windows 7 was developed by''} $\rightarrow$ \emph{``Microsoft''}), we probe two spatially distinct residual-stream sites: (i) the \emph{subject position} $t_{\text{subj}}(p_i)$, defined as the final token of $s_i$, and (ii) the \emph{final prompt position} $t_{\text{last}}(p_i) = t_{\text{ans\_start}}(p_i) - 1$, immediately preceding the first answer token.
+
+Given $n_{\text{tr}}$ jointly recalled training facts, let $X_A \in \mathbb{R}^{n_{\text{tr}} \times d_A}$ and $X_B \in \mathbb{R}^{n_{\text{tr}} \times d_B}$ stack donor activations at layer $\ell_A$ and recipient activations at layer $\ell_B$ for a chosen token site. After centering ($A = X_A - \mu_A$, $B = X_B - \mu_B$), we fit the closed-form orthogonal Procrustes rotation \citep{schonemann1966procrustes} and scalar Frobenius rescale \citep{cheng2026platoskey}:
+\begin{equation}
+    R_{\text{hidden}} = U V^\top \quad \text{where} \quad U \Sigma V^\top = \mathrm{SVD}\!\left(\frac{B^\top}{\|B\|_F}\frac{A}{\|A\|_F}\right),
+    \qquad
+    s = \frac{\|B\|_F}{\|A\|_F},
+    \label{eq:procrustes}
+\end{equation}
+yielding the linear map $T(z) = \mu_B + s(z - \mu_A) R_{\text{hidden}}^\top$. Pre-normalizing $A$ and $B$ by their Frobenius norms leaves $U V^\top$ mathematically unchanged while preventing divide-and-conquer LAPACK non-convergence on rank-deficient cross-covariance matrices ($n_{\text{tr}} < d$).
+
+At test time, given a same-relation swap pair $(f, g)$ with distinct subjects and answers ($s_f \neq s_g$, $a_f \neq a_g$) and an identical pre-subject template prefix, we run $M_B$ on prompt $p_g$ and register a forward hook replacing the post-block residual stream at layer $\ell_B$ and site $t \in \{t_{\text{subj}}, t_{\text{last}}\}$ with $T(h_A^{(\ell_A)}(f, t))$. A swap succeeds iff teacher-forced greedy decoding reproduces every token of donor answer $a_f$.
+
+\subsection{Static Similarity Metrics}
+\label{sec:method_metrics}
+
+On held-out validation activations $(X_A, X_B)$ of size $n_{\text{val}} \le 250$ at matched relative depths $(\ell_A, \ell_B)$, where $\ell_A = \mathrm{clip}(\mathrm{round}(\frac{\ell_B}{L_B} L_A), 1, L_A{-}1)$, we compute four standard static similarity metrics:
+\begin{itemize}
+    \item \textbf{mKNN ($k{=}10$):} Following \citet{huh2024platonic}, activations are clipped at the mean per-sample 95th percentile of $|x|$, $\ell_2$-normalized without centering, and compared by mean overlap of top-$k$ inner-product neighbor sets: $\mathrm{mKNN} = \frac{1}{n}\sum_{i=1}^n \frac{|N_A(i)\cap N_B(i)|}{k}$.
+    \item \textbf{Linear CKA:} With centered Gram matrices $K = A A^\top$ and $L = B B^\top$, $\mathrm{CKA}_{\text{lin}} = \langle K, L \rangle_F / (\|K\|_F \|L\|_F)$ \citep{kornblith2019cka}.
+    \item \textbf{Debiased Linear CKA:} To remove upward finite-sample bias when $d \gg n$, we replace biased HSIC with the unbiased estimator $\widehat{\mathrm{HSIC}}_1(K, L)$ over zero-diagonal Gram matrices $\tilde{K}, \tilde{L}$ \citep{song2012hsic}:
+    \begin{equation}
+        \widehat{\mathrm{HSIC}}_1(K,L) = \frac{1}{n(n-3)}\!\left[\mathrm{tr}(\tilde{K}\tilde{L}) + \frac{\mathbf{1}^\top \tilde{K}\mathbf{1}\,\mathbf{1}^\top \tilde{L}\mathbf{1}}{(n-1)(n-2)} - \frac{2}{n-2}\mathbf{1}^\top \tilde{K}\tilde{L}\mathbf{1}\right],
+        \label{eq:hsic}
+    \end{equation}
+    setting $\mathrm{CKA}_{\text{deb}} = \widehat{\mathrm{HSIC}}_1(K,L)/\sqrt{\widehat{\mathrm{HSIC}}_1(K,K)\widehat{\mathrm{HSIC}}_1(L,L)}$.
+    \item \textbf{RSA:} Spearman rank correlation between the strictly upper-triangular entries of row-normalized centered cosine similarity matrices $\hat{A}\hat{A}^\top$ and $\hat{B}\hat{B}^\top$ \citep{kriegeskorte2008rsa}.
+\end{itemize}
+
+\subsection{Unembedding Decomposition}
+\label{sec:method_unembed}
+
+To disentangle contextual semantic alignment from seen-answer memorization and static output-vocabulary geometry, we introduce two targeted controls:
+\begin{enumerate}
+    \item \textbf{Strict 100\% Answer-Disjoint Split:} Rather than splitting solely by subject (where frequent answers like \emph{English} or \emph{France} recur in both train and test), we partition distinct target answers 70\%/30\% so that \emph{zero} test target answers appear during Procrustes fitting.
+    \item \textbf{Pure Static Unembedding Rotation ($R_{\wu}$):} In pre-norm RMSNorm transformers, output logits satisfy $\mathrm{logits} = W_{\text{lm\_head}}(\mathrm{RMSNorm}(h))$, so the effective linear readout matrix in pre-norm residual space is $\wu^{\text{eff}} = W_{\text{lm\_head}} \odot \gamma_{\text{RMSNorm}}$. We collect $2{,}000$ shared leading-space single-token ASCII English words across both tokenizers, strictly excluding all test target answers, and fit an orthogonal Procrustes matrix $R_{\wu}$ solely on $(W_{U,A}^{\text{eff}}, W_{U,B}^{\text{eff}})$ using zero hidden-state training data. Applying $T_{\wu}(z) = \mu_B + s(z - \mu_A) R_{\wu}^\top$ with identical $(\mu_A, \mu_B, s)$ isolates alignment explained by static output embeddings alone.
+\end{enumerate}
+
+\section{Experiments}
+\label{sec:exp}
+
+\paragraph{Models and Scale Matrix.}
+We evaluate four cross-family directed pairs across two parameter regimes using fully open Apache-2.0 base checkpoints:
+\begin{itemize}
+    \item \textbf{Scale 1 (360M--0.5B, \texttt{fp32}):} \qwenS{} ($L{=}24, d{=}896$) $\leftrightarrow$ \smolS{} ($L{=}32, d{=}960$).
+    \item \textbf{Scale 2 (1.7B--3B, \texttt{fp16}, $5\text{--}6\times$ scale-up):} \qwenL{} ($L{=}36, d{=}2048$) $\leftrightarrow$ \smolL{} ($L{=}24, d{=}2048$).
+\end{itemize}
+All Procrustes SVDs and static geometric metrics are computed in full precision (GPU \texttt{fp32}/\texttt{fp64} with LAPACK \texttt{gesvd} fallback, orthogonality error $<10^{-6}$). Every experiment runs end-to-end on a single NVIDIA Tesla T4 GPU (15\,GB VRAM).
+
+\paragraph{Dataset Hygiene.}
+We assemble 12,630 candidate facts across 16 multi-answer relations from CounterFact \citep{meng2022rome}. Following \citet{parfenov2026small}, we apply two hygiene filters to jointly recalled facts. First, we drop facts whose final subject token lies at sequence position 0 (e.g., \emph{iOS}, \emph{Spain}, \emph{iPad}, \emph{iPhone}), where attention-sink norms $\sim 100\times$ above median distort centered least-squares fits \citep{xiao2024attention}. Second, we remove lexical-leak facts where the answer string appears inside the subject (e.g., \emph{Ferrari F40} $\rightarrow$ \emph{Ferrari}). These filters retain 846 clean joint facts at Scale 1 and 1,217--1,223 clean joint facts at Scale 2.
+
+\paragraph{Spatial Separation and Evaluation Subsets.}
+Across all four directed pairs, 100\% of evaluated subject-disjoint test swaps ($206/206$, $206/206$, $303/303$, and $304/304$) strictly satisfy $t_{\text{last}} > t_{\text{subj}}$. Because three language relations (\texttt{P103}, \texttt{P37}, \texttt{P364}) dominate CounterFact, we separately report \emph{non-language entities only} ($n{=}73$ at Scale 1; $n{=}127\text{--}139$ at Scale 2) alongside 100\% Answer-Disjoint splits ($n{=}114$ at Scale 1; $n{=}293\text{--}300$ at Scale 2).
+
+\paragraph{Upper and Lower Bounds.}
+Every swap setting is benchmarked against the within-model causal ceiling \selfswap{} (replacing $M_B$'s activation with $M_B$'s own activation for donor subject $f$, with zero cross-model alignment error) and three lower-bound controls sharing identical $(\mu_A, \mu_B, s)$: \texttt{Random} orthogonal rotation, \texttt{Shuffled}-pair rotation, and \texttt{MeanKey} (injecting $\mu_B$). For \smolL{} $\rightarrow$ \qwenL{} ($L_B{=}36$), we evaluate 24 matched depths using stride-2 sampling over early-to-mid layers (L1--L23) and single-layer resolution across the 67--97\% handoff and cliff zone (L24--L35). The other three pairs sweep every layer $1 \dots L_B{-}1$.
+
+\section{Results}
+\label{sec:result}
+
+\subsection{Where Is the Signal?}
+\label{sec:res_xcurve}
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=\textwidth]{figures/fig1_4pair_x_curves.pdf}
+    \caption{\textbf{Universal spatial-depth double dissociation across four cross-family pairs and a $6\times$ parameter jump.} Across all four directions, subject-token transfer (coral) rises in mid-layers and collapses past $\sim$80\% depth, while final-token transfer (purple) stays at 0.0\% through mid-layers and surges to 82.0--91.8\% in late layers. Vertical dotted lines mark crossover depths (75--81\%). Dashed curves indicate within-model \selfswap{} ceilings.}
+    \label{fig:xcurves}
+\end{figure}
+
+Table~\ref{tab:master_xcurve} and Figure~\ref{fig:xcurves} show the full-depth trajectories across all four directed pairs. Three consistent patterns emerge:
+\begin{enumerate}
+    \item \textbf{Conserved handoff depth:} Across architectures, transfer directions, and layer counts (24, 32, or 36 layers), final-token transfer overtakes subject-token transfer inside the narrow \textbf{75.0--81.2\%} relative depth band.
+    \item \textbf{Sharp single-block phase transitions:} Mid-layer subject transfer scales cleanly with model capacity, rising from 31.1--33.0\% at Scale 1 to 38.8--47.5\% at Scale 2 (retaining 85--89\% of \selfswap{}). In \smolL{} $\rightarrow$ \qwenL{}, a single block transition ($\mathrm{L27}\!\rightarrow\!\mathrm{L28}$, 75.0\%$\rightarrow$77.8\%) drops subject \selfswap{} from 41.8\% to 5.9\% (\texttt{Rot}: 34.5\%$\rightarrow$5.6\%) while lifting final-token \selfswap{} from 2.3\% to 66.5\% (\texttt{Rot}: 2.6\%$\rightarrow$55.6\%), peaking at \textbf{91.8\%} (96.2\% of \selfswap{}) at L32 (Appendix~\ref{app:phase}).
+    \item \textbf{Causal availability governs cross-model transfer:} Across all eight curves (4 pairs $\times$ 2 sites), cross-model Procrustes accuracy tightly tracks within-model \selfswap{} with Spearman $\rho \in [+0.829, +0.999]$ ($p < 10^{-6}$). Right before the subject cliff, cross-model rotation still retains 81--86\% of \selfswap{} (11.7\% vs.\ 13.6\% at L26 in \qwenS{}$\to$\smolS{}; 34.5\% vs.\ 41.8\% at L27 in \smolL{}$\to$\qwenL{}). The abrupt drop therefore reflects closure of the recipient's attention-extraction circuit rather than a breakdown in linear cross-model geometry.
+\end{enumerate}
+
+\begin{table}[t]
+\centering
+\caption{\textbf{Master four-direction summary of spatial-depth double dissociation.} Crossover depth denotes the first layer ($\ge 35\%$ depth) where final-token rotation exceeds subject-token rotation. All correlations with \selfswap{} satisfy $p < 10^{-6}$.}
+\label{tab:master_xcurve}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lcccccc}
+\toprule
+\textbf{Directed Pair ($L_A \to L_B$)} & \textbf{Clean} & \textbf{Mid Subj Best} & \textbf{Crossover} & \textbf{Subj Cliff} & \textbf{Late Final Best} & \textbf{$\rho(\text{Self}, \text{Rot})$} \\
+ & \textbf{Facts} & \textbf{Rot / Self (\%)} & \textbf{Depth} & \textbf{($0.0\%$)} & \textbf{Rot / Self (\%)} & \textbf{(Subj / Final)} \\
+\midrule
+\texttt{Qwen0.5B $\to$ Smol360M} (24$\to$32) & 846 & 31.1 / 36.4 & 81.2\% & 84.4\% & 82.0 / 88.8 & $+0.831$ / $+0.999$ \\
+\texttt{Smol360M $\to$ Qwen0.5B} (32$\to$24) & 846 & 33.0 / 43.2 & 75.0\% & 91.7\% & 83.5 / 97.6 & $+0.929$ / $+0.904$ \\
+\texttt{Qwen3B $\to$ Smol1.7B} (36$\to$24) & 1,223 & \textbf{47.5} / 55.8 & 79.2\% & 83.3\% & 82.2 / 90.8 & $+0.966$ / $+0.857$ \\
+\texttt{Smol1.7B $\to$ Qwen3B} (24$\to$36) & 1,217 & 38.8 / 43.8 & 77.8\% & 91.7\% & \textbf{91.8} / 95.4 & $+0.829$ / $+0.945$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\subsection{Do All Metrics Fail?}
+\label{sec:res_metrics}
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=\textwidth]{figures/fig2_all_static_metrics_failure.pdf}
+    \caption{\textbf{Dual failure mode of all four static geometric metrics on \qwenL{} $\to$ \smolL{}.} \textbf{A (Subject Token):} mKNN, Linear CKA, Debiased CKA, and RSA stay near peak at 71--92\% depth while causal transfer drops to 0.0\% (\emph{semantic fossils}). \textbf{B (Final Prompt Token):} CKA and RSA climb to 0.98 at 35--50\% depth while causal transfer is 0.0\% (\emph{template-syntax confound}), and dip right as factual transfer surges to 82.2\%.}
+    \label{fig:metrics_curves}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\caption{\textbf{Test rotation accuracy (\%) when selecting layers by maximizing each static geometric metric.} Across all four pairs at the final prompt token, 15/16 static metric peaks yield 0.0\% transfer despite CKA and RSA reaching 0.97--0.99. Right column reports Spearman $\rho$ over deep layers ($\ge 50\%$ depth).}
+\label{tab:static_peaks}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llcccccc}
+\toprule
+\textbf{Pos.} & \textbf{Directed Pair} & \textbf{Best Rot} & \textbf{mKNN Peak} & \textbf{Lin.\ CKA} & \textbf{Deb.\ CKA} & \textbf{RSA Peak} & \textbf{Deep $\rho$ (mK/CKAd/RSA)} \\
+\midrule
+\multirow{4}{*}{\textbf{Final}}
+& \texttt{Q0.5B $\to$ S360M} & 82.0 & \textbf{0.0} (50\%) & \textbf{0.0} (.99) & \textbf{0.0} (.99) & \textbf{0.0} (.98) & $-0.89$ / $-0.84$ / $-0.86$ \\
+& \texttt{S360M $\to$ Q0.5B} & 83.5 & \textbf{0.0} (50\%) & \textbf{0.0} (.99) & \textbf{0.0} (.99) & \textbf{0.0} (.98) & $-0.90$ / $-0.91$ / $-0.89$ \\
+& \texttt{Q3B $\to$ S1.7B} & 82.2 & \textbf{0.3} (21\%) & \textbf{0.0} (.98) & \textbf{0.0} (.98) & \textbf{0.0} (.98) & $-0.84$ / $-0.84$ / $-0.78$ \\
+& \texttt{S1.7B $\to$ Q3B} & 91.8 & \textbf{0.0} (25\%) & \textbf{0.0} (.98) & \textbf{0.0} (.98) & \textbf{0.0} (.97) & $-0.54$ / $-0.67$ / $-0.73$ \\
+\midrule
+\multirow{4}{*}{\textbf{Subj}}
+& \texttt{Q0.5B $\to$ S360M} & 31.1 & \textbf{0.0} (84\%) & 11.7 (81\%) & 11.7 (81\%) & 11.7 (81\%) & $-0.87$ / $-0.72$ / $-0.55$ \\
+& \texttt{S360M $\to$ Q0.5B} & 33.0 & 11.7 (83\%) & 11.7 (83\%) & 11.7 (83\%) & 11.7 (83\%) & $-0.76$ / $-0.72$ / $-0.39$ \\
+& \texttt{Q3B $\to$ S1.7B} & 47.5 & \textbf{0.0} (92\%) & 32.3 (71\%) & 18.2 (79\%) & \textbf{0.0} (83\%) & $-0.80$ / $+0.12$ / $+0.10$ \\
+& \texttt{S1.7B $\to$ Q3B} & 38.8 & \textbf{0.0} (92\%) & \textbf{4.0} (83\%) & \textbf{4.0} (83\%) & \textbf{4.0} (83\%) & $-0.84$ / $+0.24$ / $+0.33$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+Table~\ref{tab:static_peaks}, Figure~\ref{fig:metrics_curves}, and Figure~\ref{fig:corr_summary} show that layer-selection failure is not an artifact of mKNN, but a symmetrical blind spot shared by \textbf{all four static geometric metrics}:
+\begin{itemize}
+    \item \textbf{Final prompt token (template-syntax confound, peaking too early):} Across all 16 pair--metric combinations, \textbf{15/16} peak selections yield \textbf{0.0\%} transfer (and one yields 0.3\%), even though Linear CKA, Debiased CKA, and RSA hit 0.97--0.99 at 4--50\% depth. Before factual answers arrive, both models group prompts by their shared ending token (e.g., \emph{``is''}, \emph{``by''}, \emph{``in''}). Once entity-specific answers flood the final site at 78--85\% depth, vectors separate out of coarse template clusters, causing static similarity to \emph{dip} precisely as causal transfer climbs from 0.0\% to $>80\%$ (deep-layer $\rho \in [-0.54, -0.91]$ across all four metrics).
+    \item \textbf{Subject token (retired semantic fossils, peaking too late):} Every metric peaks at 71--92\% depth, after subject readout has decayed or finished. Selecting by mKNN yields \textbf{0.0\%} in 3/4 pairs. On \smolL{} $\to$ \qwenL{}, Linear CKA (0.920), Debiased CKA (0.911), and RSA (0.887) all peak at L30 (83.3\% depth), delivering just \textbf{4.0\%} transfer versus the 38.8\% mid-layer optimum.
+\end{itemize}
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=\textwidth]{figures/fig4_correlation_summary.pdf}
+    \caption{\textbf{Full-layer Spearman correlations with cross-model Procrustes transfer across all four pairs.} Within-model \selfswap{} tracks cross-model transfer consistently ($\rho = +0.83$ to $+0.999$), whereas all four static geometric metrics fail across both token positions and turn uniformly negative at the final prompt token.}
+    \label{fig:corr_summary}
+\end{figure}
+
+\subsection{Semantics vs.\ Unembedding}
+\label{sec:res_unembed}
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=\textwidth]{figures/fig3_unembedding_decomposition.pdf}
+    \caption{\textbf{Unembedding decomposition across all four directed pairs.} \textbf{A (Mid-Layer Subject):} Pure static $\wu$ rotation stays near the control floor while hidden-state rotation scales to 26--29\% on 100\% unseen answers. \textbf{B (Late-Layer Final):} Hidden-state rotation generalizes to 39.5--64.0\% of strictly unseen answers (0.0\% controls), outperforming pure static $\wu$ rotation in every pair.}
+    \label{fig:unembed}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\caption{\textbf{Quantitative decomposition of mid-layer subject vs.\ late-layer final-token alignment (\%).} \emph{Subj-Disj} evaluates unseen subjects; \emph{Non-Lang} removes dominant language relations (\texttt{P103/P37/P364}); \emph{100\% Unseen Ans} enforces zero overlap between training and test target answers ($n{=}114$ at Scale 1; $n{=}293\text{--}300$ at Scale 2). \texttt{Pure $\wu$} uses zero hidden-state training data.}
+\label{tab:unembed}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llccc}
+\toprule
+\textbf{Directed Pair} & \textbf{Pos.\ (Layers)} & \textbf{Subj-Disj All} & \textbf{Non-Language} & \textbf{100\% Unseen Answers} \\
+ & & \textbf{Hid / $\wu$ / Ctrl} & \textbf{Hid / $\wu$ / Ctrl} & \textbf{Self / Hid / $\wu$ / Ctrl} \\
+\midrule
+\texttt{Q0.5B $\to$ S360M} & Mid Subj [11,15] & 31.1 / 5.3 / 3.9 & 24.7 / \textbf{0.0} / 0.0 & 35.1 / 11.4 / 1.8 / 0.9 \\
+\texttt{S360M $\to$ Q0.5B} & Mid Subj [11,8]  & 33.0 / 6.8 / 5.8 & 15.1 / \textbf{0.0} / 0.0 & 26.3 / 4.4 / 0.0 / 0.0 \\
+\texttt{Q3B $\to$ S1.7B}   & Mid Subj [16,11] & 47.5 / 10.6 / 8.6 & 27.6 / \textbf{1.6} / 1.6 & 52.2 / \textbf{29.0} / 4.4 / 0.3 \\
+\texttt{S1.7B $\to$ Q3B}   & Mid Subj [15,23] & 38.8 / 6.2 / 6.6 & 18.7 / \textbf{0.0} / 0.7 & 45.0 / \textbf{26.3} / 1.7 / 1.3 \\
+\midrule
+\texttt{Q0.5B $\to$ S360M} & Late Fin [22,29] & 82.0 / 44.7 / 25.2 & 72.6 / 16.4 / 0.0 & 86.0 / \textbf{39.5} / 8.8 / \textbf{0.0} \\
+\texttt{S360M $\to$ Q0.5B} & Late Fin [29,22] & 83.5 / 42.2 / 25.2 & 79.5 / 16.4 / 0.0 & 96.5 / \textbf{42.1} / 10.5 / \textbf{0.0} \\
+\texttt{Q3B $\to$ S1.7B}   & Late Fin [32,21] & 82.2 / 32.7 / 22.1 & 72.4 / 26.8 / 0.0 & 91.5 / \textbf{42.3} / \textbf{25.9} / \textbf{0.0} \\
+\texttt{S1.7B $\to$ Q3B}   & Late Fin [21,32] & \textbf{91.8} / 32.6 / 21.4 & \textbf{87.1} / 2.9 / 0.0 & 96.3 / \textbf{64.0} / 4.3 / \textbf{0.0} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+Table~\ref{tab:unembed} and Figure~\ref{fig:unembed} decompose late-layer final-token transfer into three distinct mechanisms and contrast it with mid-layer subject space:
+\begin{enumerate}
+    \item \textbf{Mid-layer subject space is pre-unembedding alignment:} On non-language entities, pure static $R_{\wu}$ scores 0.0--1.6\% (matching the control floor) across all four pairs. Hidden-state rotation instead reaches 15.1--27.6\% and scales on 100\% unseen answers to \textbf{26.3--29.0\%} at 3B$\leftrightarrow$1.7B (versus 0.3--1.3\% controls and 1.7--4.4\% for $R_{\wu}$).
+    \item \textbf{Late final-token transfer blends three distinct effects:} On \emph{Subj-Disj All}, the \texttt{MeanKey} control reaches 21.4--25.2\% because injecting the mean vector biases \texttt{lm\_head} toward frequent language answers (e.g., \emph{English}, \emph{French}). Removing language relations or enforcing 100\% unseen answers drives all controls to \textbf{0.0\%} in every pair. Under 100\% unseen answers, hidden-state transfer moves from 82.0--91.8\% to \textbf{39.5--64.0\%}, isolating the recurring-answer prior. Pure static $R_{\wu}$ activates sharply in late layers (16.4--26.8\% on non-language entities in three pairs, and \textbf{25.9\%} on 293 unseen answers in \qwenL{}$\to$\smolL{}), confirming partial convergence into the output vocabulary basis \citep{belrose2023tuned,lad2025stages}. Even so, hidden-state rotation still beats pure $R_{\wu}$ by \textbf{$+16.4$ to $+59.7$ percentage points} on strictly unseen answers across all four pairs.
+    \item \textbf{Recipient depth explains the $\wu$ asymmetry at 3B scale:} In \smolL{} $\to$ \qwenL{}, peak final-token transfer occurs at L32/36 (88.9\% depth, four full blocks prior to Qwen's 151k-token \texttt{lm\_head}). Here hidden-state rotation reaches \textbf{64.0\%} on 300 unseen answers while pure $R_{\wu}$ scores only 4.3\%, showing that late final-token transfer cannot be reduced to static $\wu$ lookup.
+\end{enumerate}
+
+\section{Limitations}
+\label{sec:limitation}
+
+Four scope boundaries delimit our conclusions. First, all causal interventions probe single-hop factual recall on CounterFact; multi-hop reasoning chains, algorithmic tasks, and open-ended generation may route information through multiple intermediate token handoffs rather than a single subject-to-final-token jump. Second, while our scale matrix spans a $6\times$ parameter increase up to 3B base checkpoints, larger scales (7B--70B) and post-trained (SFT or RLHF) models should be audited to test whether alignment training shifts the 75--81\% crossover band or alters residual-stream linearity.
+
+Third, our full-depth sweeps evaluate matched relative-depth diagonals ($\ell_A \approx \frac{\ell_B}{L_B}L_A$) and a single random split per protocol. Although non-diagonal grid searches at Scale 1 confirmed flat mid-layer plateaus, multi-seed intervals and non-diagonal sweeps at 3B+ scale remain worthwhile checks. Fourth, all experiments here study unimodal text models; extending the same four-metric double-dissociation protocol to multimodal architectures is necessary to verify cross-modal generality.
+
+\section{Conclusion and Discussion}
+\label{sec:conclusion}
+
+Our findings refine how representational convergence should be measured under the Platonic Representation Hypothesis. High static geometric similarity (mKNN, Linear CKA, Debiased CKA, or RSA) is neither sufficient nor reliably aligned with functional interchangeability: a representation can exhibit 0.98 geometric similarity while carrying zero causally active task signal (early template syntax), or remain geometrically well-aligned long after downstream attention heads stop reading it (late semantic fossils). Operational convergence therefore depends jointly on shared geometry and active circuit role.
+
+In practice, this yields a simple prescription for cross-model activation stitching and model merging: screen candidate layers and token sites with cheap within-model \selfswap{} before fitting cross-model maps, rather than selecting layers by static similarity peaks. Looking ahead, the same mechanism makes a concrete, falsifiable prediction for Vision-Language Models. Recent work shows that visual tokens receive sharply reduced attention after early layers \citep{chen2024fastv}. Applying our four-metric double-dissociation audit to visual patch tokens versus final text tokens will test directly whether high late-layer cross-modal similarity reflects active multimodal integration or retired visual fossils.
+
+\section*{Reproducibility and Ethics Statement}
+All models (\qwenS{}, \qwenL{}, \smolS{}, \smolL{}) and CounterFact data are publicly available under permissive licenses. Complete Google Colab T4 notebooks, random seeds, data hygiene filters, and JSON logs reproducing every table and figure are provided in the accompanying public code repository. This study analyzes internal representations of open-weight language models on standard factual benchmarks and presents no direct ethical or safety risks.
+
+\bibliography{references}
+\bibliographystyle{colm2026_conference}
+
+\appendix
+
+\section{Single-Block Phase Transition}
+\label{app:phase}
+
+Table~\ref{tab:app_phase} records the dense 67--97\% depth sweep for \smolL{} (24L) $\to$ \qwenL{} (36L) across $n{=}304$ strictly separated test swaps. Between L27 (75.0\% depth) and L28 (77.8\% depth), a single transformer block drives subject \selfswap{} down by 35.9 percentage points while lifting final-token \selfswap{} by 64.2 percentage points. Across this exact same transition, static mKNN and Debiased CKA at the subject site remain flat or continue climbing toward their peaks at L30--L33, illustrating why static geometry misses abrupt circuit handoffs.
+
+\begin{table}[h]
+\centering
+\caption{\textbf{Dense late-layer trajectory for \smolL{} $\to$ \qwenL{} ($n{=}304$ strictly separated swaps).} Bold rows highlight the single-block handoff at L28 and peak final-token rotation at L32.}
+\label{tab:app_phase}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{ccccccccc}
+\toprule
+$(\ell_A, \ell_B)$ & Depth & Subj Self & Subj Rot & Subj mKNN & Subj CKAd & Final Self & Final Rot & Final mKNN \\
+\midrule
+(16, 24) & 66.7\% & 44.4 & 36.8 & 0.59 & 0.88 & 2.0 & 0.7 & 0.69 \\
+(17, 26) & 72.2\% & 43.4 & 37.2 & 0.61 & 0.90 & 2.3 & 1.3 & 0.67 \\
+(18, 27) & 75.0\% & 41.8 & 34.5 & 0.61 & 0.89 & 2.3 & 2.6 & 0.66 \\
+\textbf{(19, 28)} & \textbf{77.8\%} & \textbf{5.9} & \textbf{5.6} & 0.62 & 0.91 & \textbf{66.5} & \textbf{55.6} & 0.68 \\
+(20, 30) & 83.3\% & 5.9 & 4.0 & 0.61 & \textbf{0.91} & 67.1 & 81.2 & 0.59 \\
+\textbf{(21, 32)} & \textbf{88.9\%} & 0.3 & 0.3 & 0.62 & 0.86 & \textbf{95.4} & \textbf{91.8} & 0.68 \\
+(22, 33) & 91.7\% & 0.0 & 0.0 & \textbf{0.63} & 0.86 & 97.4 & 89.1 & 0.69 \\
+(23, 35) & 97.2\% & 0.0 & 0.0 & 0.63 & 0.81 & 98.7 & 83.9 & 0.67 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\section{Non-Language Relation Ablation}
+\label{app:nonlang}
+
+CounterFact is heavily skewed toward three language relations (\texttt{P103}, \texttt{P37}, \texttt{P364}) whose frequent answers (\emph{English}, \emph{French}) inflate uncalibrated lower-bound controls. Auditing all 895 test swaps across the four upstream small-model pairs in \citet{parfenov2026small} confirms that removing these three language relations ($n{=}569$) eliminates default-prior leakage cleanly. On the remaining $n{=}326$ non-language entity swaps, all three controls (\texttt{Random}, \texttt{Shuffled}, and \texttt{MeanKey}) collapse from 6.2--10.0\% down to \textbf{0.3\%} (1/326), whereas mid-layer orthogonal Procrustes rotation achieves \textbf{17.2\%} (56/326; 62.2\% retention of \selfswap{} at 27.6\%), a \textbf{$55\times$} signal-to-control ratio.
+
+\end{document}

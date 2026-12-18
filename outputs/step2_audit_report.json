@@ -1,0 +1,2226 @@
+{
+  "pairs": {
+    "Qwen2.5-0.5B -> SmolLM2-360M": {
+      "layers_donor": 24,
+      "layers_recipient": 32,
+      "selected_layers": [
+        8,
+        16
+      ],
+      "selected_depth": [
+        0.333,
+        0.5
+      ],
+      "mknn_at_selected": 0.576,
+      "mknn_peak_layers": [
+        21,
+        27
+      ],
+      "mknn_peak_depth": [
+        0.875,
+        0.844
+      ],
+      "mknn_peak_value": 0.639,
+      "mknn_random_chance_baseline": 0.0588,
+      "val_vs_mknn_spearman_on_searched_grid": {
+        "n_layer_pairs": 72,
+        "spearman_rho": 0.7211,
+        "p_value": 0.0
+      },
+      "self_swap_val_by_layer": {
+        "2": {
+          "depth": 0.062,
+          "val_acc_pct": 18.9
+        },
+        "5": {
+          "depth": 0.156,
+          "val_acc_pct": 30.2
+        },
+        "8": {
+          "depth": 0.25,
+          "val_acc_pct": 43.8
+        },
+        "11": {
+          "depth": 0.344,
+          "val_acc_pct": 44.4
+        },
+        "14": {
+          "depth": 0.438,
+          "val_acc_pct": 43.2
+        },
+        "18": {
+          "depth": 0.562,
+          "val_acc_pct": 40.2
+        },
+        "21": {
+          "depth": 0.656,
+          "val_acc_pct": 40.2
+        }
+      },
+      "all_relations": {
+        "n_swaps": 206,
+        "distinct_donor_answers": 46,
+        "methods": {
+          "rotation": {
+            "hits": 66,
+            "n": 206,
+            "acc_pct": 32.04,
+            "cluster_ci95": [
+              20.56,
+              39.85
+            ]
+          },
+          "self_swap": {
+            "hits": 71,
+            "n": 206,
+            "acc_pct": 34.47,
+            "cluster_ci95": [
+              26.4,
+              41.02
+            ]
+          },
+          "rotation_at_mknn_layers": {
+            "hits": 0,
+            "n": 206,
+            "acc_pct": 0.0,
+            "cluster_ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "ridge": {
+            "hits": 57,
+            "n": 206,
+            "acc_pct": 27.67,
+            "cluster_ci95": [
+              16.34,
+              35.83
+            ]
+          },
+          "ridge_rescaled": {
+            "hits": 67,
+            "n": 206,
+            "acc_pct": 32.52,
+            "cluster_ci95": [
+              20.83,
+              41.4
+            ]
+          },
+          "random_rotation": {
+            "hits": 10,
+            "n": 206,
+            "acc_pct": 4.85,
+            "cluster_ci95": [
+              0.0,
+              9.9
+            ]
+          },
+          "shuffled_rotation": {
+            "hits": 6,
+            "n": 206,
+            "acc_pct": 2.91,
+            "cluster_ci95": [
+              0.0,
+              6.34
+            ]
+          },
+          "mean_key": {
+            "hits": 12,
+            "n": 206,
+            "acc_pct": 5.83,
+            "cluster_ci95": [
+              0.0,
+              12.68
+            ]
+          }
+        },
+        "best_control_acc_pct": 5.83,
+        "retention_vs_self_swap": 0.93,
+        "retention_cluster_ci95": [
+          0.67,
+          1.09
+        ]
+      },
+      "language_relations_only": {
+        "n_swaps": 133,
+        "distinct_donor_answers": 17,
+        "methods": {
+          "rotation": {
+            "hits": 53,
+            "n": 133,
+            "acc_pct": 39.85,
+            "cluster_ci95": [
+              24.78,
+              49.06
+            ]
+          },
+          "self_swap": {
+            "hits": 54,
+            "n": 133,
+            "acc_pct": 40.6,
+            "cluster_ci95": [
+              30.95,
+              49.28
+            ]
+          },
+          "rotation_at_mknn_layers": {
+            "hits": 0,
+            "n": 133,
+            "acc_pct": 0.0,
+            "cluster_ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "ridge": {
+            "hits": 49,
+            "n": 133,
+            "acc_pct": 36.84,
+            "cluster_ci95": [
+              23.33,
+              47.86
+            ]
+          },
+          "ridge_rescaled": {
+            "hits": 55,
+            "n": 133,
+            "acc_pct": 41.35,
+            "cluster_ci95": [
+              26.19,
+              51.52
+            ]
+          },
+          "random_rotation": {
+            "hits": 10,
+            "n": 133,
+            "acc_pct": 7.52,
+            "cluster_ci95": [
+              0.0,
+              13.1
+            ]
+          },
+          "shuffled_rotation": {
+            "hits": 6,
+            "n": 133,
+            "acc_pct": 4.51,
+            "cluster_ci95": [
+              0.0,
+              8.51
+            ]
+          },
+          "mean_key": {
+            "hits": 12,
+            "n": 133,
+            "acc_pct": 9.02,
+            "cluster_ci95": [
+              0.0,
+              17.02
+            ]
+          }
+        },
+        "best_control_acc_pct": 9.02,
+        "retention_vs_self_swap": 0.981,
+        "retention_cluster_ci95": [
+          0.69,
+          1.17
+        ]
+      },
+      "non_language_relations_only": {
+        "n_swaps": 73,
+        "distinct_donor_answers": 29,
+        "methods": {
+          "rotation": {
+            "hits": 13,
+            "n": 73,
+            "acc_pct": 17.81,
+            "cluster_ci95": [
+              6.25,
+              28.05
+            ]
+          },
+          "self_swap": {
+            "hits": 17,
+            "n": 73,
+            "acc_pct": 23.29,
+            "cluster_ci95": [
+              13.33,
+              33.85
+            ]
+          },
+          "rotation_at_mknn_layers": {
+            "hits": 0,
+            "n": 73,
+            "acc_pct": 0.0,
+            "cluster_ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "ridge": {
+            "hits": 8,
+            "n": 73,
+            "acc_pct": 10.96,
+            "cluster_ci95": [
+              2.7,
+              18.68
+            ]
+          },
+          "ridge_rescaled": {
+            "hits": 12,
+            "n": 73,
+            "acc_pct": 16.44,
+            "cluster_ci95": [
+              6.94,
+              26.74
+            ]
+          },
+          "random_rotation": {
+            "hits": 0,
+            "n": 73,
+            "acc_pct": 0.0,
+            "cluster_ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "shuffled_rotation": {
+            "hits": 0,
+            "n": 73,
+            "acc_pct": 0.0,
+            "cluster_ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "mean_key": {
+            "hits": 0,
+            "n": 73,
+            "acc_pct": 0.0,
+            "cluster_ci95": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "best_control_acc_pct": 0.0,
+        "retention_vs_self_swap": 0.765,
+        "retention_cluster_ci95": [
+          0.32,
+          1.12
+        ]
+      },
+      "per_relation_detailed": {
+        "P103": {
+          "name": "母语 (native language)",
+          "is_language_relation": true,
+          "n": 70,
+          "rotation_hits": 29,
+          "rotation_pct": 41.4,
+          "self_swap_hits": 23,
+          "self_swap_pct": 32.9,
+          "mknn_layer_hits": 0,
+          "best_ctrl_hits": 3
+        },
+        "P17": {
+          "name": "所属国家 (country)",
+          "is_language_relation": false,
+          "n": 13,
+          "rotation_hits": 5,
+          "rotation_pct": 38.5,
+          "self_swap_hits": 5,
+          "self_swap_pct": 38.5,
+          "mknn_layer_hits": 0,
+          "best_ctrl_hits": 0
+        },
+        "P176": {
+          "name": "制造商 (manufacturer)",
+          "is_language_relation": false,
+          "n": 7,
+          "rotation_hits": 1,
+          "rotation_pct": 14.3,
+          "self_swap_hits": 1,
+          "self_swap_pct": 14.3,
+          "mknn_layer_hits": 0,
+          "best_ctrl_hits": 0
+        },
+        "P178": {
+          "name": "开发者 (developer)",
+          "is_language_relation": false,
+          "n": 20,
+          "rotation_hits": 5,
+          "rotation_pct": 25.0,
+          "self_swap_hits": 4,
+          "self_swap_pct": 20.0,
+          "mknn_layer_hits": 0,
+          "best_ctrl_hits": 0
+        },
+        "P27": {
+          "name": "国籍 (country of citizenship)",
+          "is_language_relation": false,
+          "n": 24,
+          "rotation_hits": 1,
+          "rotation_pct": 4.2,
+          "self_swap_hits": 3,
+          "self_swap_pct": 12.5,
+          "mknn_layer_hits": 0,
+          "best_ctrl_hits": 0
+        },
+        "P36": {
+          "name": "首都 (capital)",
+          "is_language_relation": false,
+          "n": 2,
+          "rotation_hits": 1,
+          "rotation_pct": 50.0,
+          "self_swap_hits": 2,
+          "self_swap_pct": 100.0,
+          "mknn_layer_hits": 0,
+          "best_ctrl_hits": 0
+        },
+        "P364": {
+          "name": "影视/作品原语言 (original language)",
+          "is_language_relation": true,
+          "n": 32,
+          "rotation_hits": 9,
+          "rotation_pct": 28.1,
+          "self_swap_hits": 14,
+          "self_swap_pct": 43.8,
+          "mknn_layer_hits": 0,
+          "best_ctrl_hits": 5
+        },
+        "P37": {
+          "name": "官方语言 (official language)",
+          "is_language_relation": true,
+          "n": 31,
+          "rotation_hits": 15,
+          "rotation_pct": 48.4,
+          "self_swap_hits": 17,
+          "self_swap_pct": 54.8,
+          "mknn_layer_hits": 0,
+          "best_ctrl_hits": 4
+        },
+        "P937": {
+          "name": "工作地点 (work location)",
+          "is_language_relation": false,
+          "n": 7,
+          "rotation_hits": 0,
+          "rotation_pct": 0.0,
+          "self_swap_hits": 2,
+          "self_swap_pct": 28.6,
+          "mknn_layer_hits": 0,
+          "best_ctrl_hits": 0
+        }
+      }
+    },
+    "SmolLM2-360M -> Qwen2.5-0.5B": {
+      "layers_donor": 32,
+      "layers_recipient": 24,
+      "selected_layers": [
+        11,
+        6
+      ],
+      "selected_depth": [
+        0.344,
+        0.25
+      ],
+      "mknn_at_selected": 0.57,
+      "mknn_peak_layers": [
+        27,
+        21
+      ],
+      "mknn_peak_depth": [
+        0.844,
+        0.875
+      ],
+      "mknn_peak_value": 0.639,
+      "mknn_random_chance_baseline": 0.0588,
+      "val_vs_mknn_spearman_on_searched_grid": {
+        "n_layer_pairs": 72,
+        "spearman_rho": 0.4281,
+        "p_value": 0.000176
+      },
+      "self_swap_val_by_layer": {
+        "1": {
+          "depth": 0.042,
+          "val_acc_pct": 12.4
+        },
+        "4": {
+          "depth": 0.167,
+          "val_acc_pct": 38.5
+        },
+        "6": {
+          "depth": 0.25,
+          "val_acc_pct": 46.2
+        },
+        "8": {
+          "depth": 0.333,
+          "val_acc_pct": 41.4
+        },
+        "11": {
+          "depth": 0.458,
+          "val_acc_pct": 42.6
+        },
+        "13": {
+          "depth": 0.542,
+          "val_acc_pct": 40.2
+        },
+        "16": {
+          "depth": 0.667,
+          "val_acc_pct": 37.3
+        }
+      },
+      "all_relations": {
+        "n_swaps": 206,
+        "distinct_donor_answers": 46,
+        "methods": {
+          "rotation": {
+            "hits": 64,
+            "n": 206,
+            "acc_pct": 31.07,
+            "cluster_ci95": [
+              17.6,
+              39.66
+            ]
+          },
+          "self_swap": {
+            "hits": 94,
+            "n": 206,
+            "acc_pct": 45.63,
+            "cluster_ci95": [
+              38.59,
+              52.76
+            ]
+          },
+          "rotation_at_mknn_layers": {
+            "hits": 12,
+            "n": 206,
+            "acc_pct": 5.83,
+            "cluster_ci95": [
+              0.62,
+              10.08
+            ]
+          },
+          "ridge": {
+            "hits": 66,
+            "n": 206,
+            "acc_pct": 32.04,
+            "cluster_ci95": [
+              19.73,
+              40.0
+            ]
+          },
+          "ridge_rescaled": {
+            "hits": 75,
+            "n": 206,
+            "acc_pct": 36.41,
+            "cluster_ci95": [
+              22.98,
+              44.89
+            ]
+          },
+          "random_rotation": {
+            "hits": 16,
+            "n": 206,
+            "acc_pct": 7.77,
+            "cluster_ci95": [
+              0.0,
+              14.23
+            ]
+          },
+          "shuffled_rotation": {
+            "hits": 11,
+            "n": 206,
+            "acc_pct": 5.34,
+            "cluster_ci95": [
+              0.0,
+              9.86
+            ]
+          },
+          "mean_key": {
+            "hits": 10,
+            "n": 206,
+            "acc_pct": 4.85,
+            "cluster_ci95": [
+              0.0,
+              10.57
+            ]
+          }
+        },
+        "best_control_acc_pct": 7.77,
+        "retention_vs_self_swap": 0.681,
+        "retention_cluster_ci95": [
+          0.4,
+          0.85
+        ]
+      },
+      "language_relations_only": {
+        "n_swaps": 133,
+        "distinct_donor_answers": 17,
+        "methods": {
+          "rotation": {
+            "hits": 55,
+            "n": 133,
+            "acc_pct": 41.35,
+            "cluster_ci95": [
+              24.47,
+              49.71
+            ]
+          },
+          "self_swap": {
+            "hits": 66,
+            "n": 133,
+            "acc_pct": 49.62,
+            "cluster_ci95": [
+              41.93,
+              62.07
+            ]
+          },
+          "rotation_at_mknn_layers": {
+            "hits": 11,
+            "n": 133,
+            "acc_pct": 8.27,
+            "cluster_ci95": [
+              0.0,
+              13.89
+            ]
+          },
+          "ridge": {
+            "hits": 53,
+            "n": 133,
+            "acc_pct": 39.85,
+            "cluster_ci95": [
+              23.44,
+              50.0
+            ]
+          },
+          "ridge_rescaled": {
+            "hits": 61,
+            "n": 133,
+            "acc_pct": 45.86,
+            "cluster_ci95": [
+              29.63,
+              56.65
+            ]
+          },
+          "random_rotation": {
+            "hits": 16,
+            "n": 133,
+            "acc_pct": 12.03,
+            "cluster_ci95": [
+              0.0,
+              19.16
+            ]
+          },
+          "shuffled_rotation": {
+            "hits": 11,
+            "n": 133,
+            "acc_pct": 8.27,
+            "cluster_ci95": [
+              0.0,
+              12.99
+            ]
+          },
+          "mean_key": {
+            "hits": 10,
+            "n": 133,
+            "acc_pct": 7.52,
+            "cluster_ci95": [
+              0.0,
+              14.19
+            ]
+          }
+        },
+        "best_control_acc_pct": 12.03,
+        "retention_vs_self_swap": 0.833,
+        "retention_cluster_ci95": [
+          0.53,
+          0.98
+        ]
+      },
+      "non_language_relations_only": {
+        "n_swaps": 73,
+        "distinct_donor_answers": 29,
+        "methods": {
+          "rotation": {
+            "hits": 9,
+            "n": 73,
+            "acc_pct": 12.33,
+            "cluster_ci95": [
+              3.92,
+              18.56
+            ]
+          },
+          "self_swap": {
+            "hits": 28,
+            "n": 73,
+            "acc_pct": 38.36,
+            "cluster_ci95": [
+              25.88,
+              48.61
+            ]
+          },
+          "rotation_at_mknn_layers": {
+            "hits": 1,
+            "n": 73,
+            "acc_pct": 1.37,
+            "cluster_ci95": [
+              0.0,
+              5.0
+            ]
+          },
+          "ridge": {
+            "hits": 13,
+            "n": 73,
+            "acc_pct": 17.81,
+            "cluster_ci95": [
+              6.89,
+              26.14
+            ]
+          },
+          "ridge_rescaled": {
+            "hits": 14,
+            "n": 73,
+            "acc_pct": 19.18,
+            "cluster_ci95": [
+              6.12,
+              29.17
+            ]
+          },
+          "random_rotation": {
+            "hits": 0,
+            "n": 73,
+            "acc_pct": 0.0,
+            "cluster_ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "shuffled_rotation": {
+            "hits": 0,
+            "n": 73,
+            "acc_pct": 0.0,
+            "cluster_ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "mean_key": {
+            "hits": 0,
+            "n": 73,
+            "acc_pct": 0.0,
+            "cluster_ci95": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "best_control_acc_pct": 0.0,
+        "retention_vs_self_swap": 0.321,
+        "retention_cluster_ci95": [
+          0.11,
+          0.5
+        ]
+      },
+      "per_relation_detailed": {
+        "P103": {
+          "name": "母语 (native language)",
+          "is_language_relation": true,
+          "n": 70,
+          "rotation_hits": 23,
+          "rotation_pct": 32.9,
+          "self_swap_hits": 32,
+          "self_swap_pct": 45.7,
+          "mknn_layer_hits": 4,
+          "best_ctrl_hits": 5
+        },
+        "P17": {
+          "name": "所属国家 (country)",
+          "is_language_relation": false,
+          "n": 13,
+          "rotation_hits": 2,
+          "rotation_pct": 15.4,
+          "self_swap_hits": 7,
+          "self_swap_pct": 53.8,
+          "mknn_layer_hits": 0,
+          "best_ctrl_hits": 0
+        },
+        "P176": {
+          "name": "制造商 (manufacturer)",
+          "is_language_relation": false,
+          "n": 7,
+          "rotation_hits": 1,
+          "rotation_pct": 14.3,
+          "self_swap_hits": 3,
+          "self_swap_pct": 42.9,
+          "mknn_layer_hits": 0,
+          "best_ctrl_hits": 0
+        },
+        "P178": {
+          "name": "开发者 (developer)",
+          "is_language_relation": false,
+          "n": 20,
+          "rotation_hits": 3,
+          "rotation_pct": 15.0,
+          "self_swap_hits": 6,
+          "self_swap_pct": 30.0,
+          "mknn_layer_hits": 0,
+          "best_ctrl_hits": 0
+        },
+        "P27": {
+          "name": "国籍 (country of citizenship)",
+          "is_language_relation": false,
+          "n": 24,
+          "rotation_hits": 2,
+          "rotation_pct": 8.3,
+          "self_swap_hits": 10,
+          "self_swap_pct": 41.7,
+          "mknn_layer_hits": 0,
+          "best_ctrl_hits": 0
+        },
+        "P36": {
+          "name": "首都 (capital)",
+          "is_language_relation": false,
+          "n": 2,
+          "rotation_hits": 1,
+          "rotation_pct": 50.0,
+          "self_swap_hits": 2,
+          "self_swap_pct": 100.0,
+          "mknn_layer_hits": 1,
+          "best_ctrl_hits": 0
+        },
+        "P364": {
+          "name": "影视/作品原语言 (original language)",
+          "is_language_relation": true,
+          "n": 32,
+          "rotation_hits": 14,
+          "rotation_pct": 43.8,
+          "self_swap_hits": 16,
+          "self_swap_pct": 50.0,
+          "mknn_layer_hits": 0,
+          "best_ctrl_hits": 8
+        },
+        "P37": {
+          "name": "官方语言 (official language)",
+          "is_language_relation": true,
+          "n": 31,
+          "rotation_hits": 18,
+          "rotation_pct": 58.1,
+          "self_swap_hits": 18,
+          "self_swap_pct": 58.1,
+          "mknn_layer_hits": 7,
+          "best_ctrl_hits": 3
+        },
+        "P937": {
+          "name": "工作地点 (work location)",
+          "is_language_relation": false,
+          "n": 7,
+          "rotation_hits": 0,
+          "rotation_pct": 0.0,
+          "self_swap_hits": 0,
+          "self_swap_pct": 0.0,
+          "mknn_layer_hits": 0,
+          "best_ctrl_hits": 0
+        }
+      }
+    },
+    "Qwen2.5-1.5B -> Qwen2.5-0.5B": {
+      "layers_donor": 28,
+      "layers_recipient": 24,
+      "selected_layers": [
+        9,
+        13
+      ],
+      "selected_depth": [
+        0.321,
+        0.542
+      ],
+      "mknn_at_selected": 0.489,
+      "mknn_peak_layers": [
+        26,
+        22
+      ],
+      "mknn_peak_depth": [
+        0.929,
+        0.917
+      ],
+      "mknn_peak_value": 0.638,
+      "mknn_random_chance_baseline": 0.051,
+      "val_vs_mknn_spearman_on_searched_grid": {
+        "n_layer_pairs": 73,
+        "spearman_rho": 0.514,
+        "p_value": 3e-06
+      },
+      "self_swap_val_by_layer": {
+        "1": {
+          "depth": 0.042,
+          "val_acc_pct": 12.3
+        },
+        "4": {
+          "depth": 0.167,
+          "val_acc_pct": 28.2
+        },
+        "6": {
+          "depth": 0.25,
+          "val_acc_pct": 37.4
+        },
+        "8": {
+          "depth": 0.333,
+          "val_acc_pct": 36.4
+        },
+        "11": {
+          "depth": 0.458,
+          "val_acc_pct": 35.4
+        },
+        "13": {
+          "depth": 0.542,
+          "val_acc_pct": 33.8
+        },
+        "16": {
+          "depth": 0.667,
+          "val_acc_pct": 31.8
+        }
+      },
+      "all_relations": {
+        "n_swaps": 238,
+        "distinct_donor_answers": 54,
+        "methods": {
+          "rotation": {
+            "hits": 79,
+            "n": 238,
+            "acc_pct": 33.19,
+            "cluster_ci95": [
+              19.23,
+              40.73
+            ]
+          },
+          "self_swap": {
+            "hits": 88,
+            "n": 238,
+            "acc_pct": 36.97,
+            "cluster_ci95": [
+              24.44,
+              45.07
+            ]
+          },
+          "rotation_at_mknn_layers": {
+            "hits": 0,
+            "n": 238,
+            "acc_pct": 0.0,
+            "cluster_ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "ridge": {
+            "hits": 75,
+            "n": 238,
+            "acc_pct": 31.51,
+            "cluster_ci95": [
+              15.79,
+              40.54
+            ]
+          },
+          "ridge_rescaled": {
+            "hits": 75,
+            "n": 238,
+            "acc_pct": 31.51,
+            "cluster_ci95": [
+              15.79,
+              40.54
+            ]
+          },
+          "random_rotation": {
+            "hits": 14,
+            "n": 238,
+            "acc_pct": 5.88,
+            "cluster_ci95": [
+              0.0,
+              10.78
+            ]
+          },
+          "shuffled_rotation": {
+            "hits": 9,
+            "n": 238,
+            "acc_pct": 3.78,
+            "cluster_ci95": [
+              0.0,
+              6.9
+            ]
+          },
+          "mean_key": {
+            "hits": 15,
+            "n": 238,
+            "acc_pct": 6.3,
+            "cluster_ci95": [
+              0.0,
+              13.04
+            ]
+          }
+        },
+        "best_control_acc_pct": 6.3,
+        "retention_vs_self_swap": 0.898,
+        "retention_cluster_ci95": [
+          0.69,
+          1.03
+        ]
+      },
+      "language_relations_only": {
+        "n_swaps": 149,
+        "distinct_donor_answers": 19,
+        "methods": {
+          "rotation": {
+            "hits": 65,
+            "n": 149,
+            "acc_pct": 43.62,
+            "cluster_ci95": [
+              31.7,
+              48.15
+            ]
+          },
+          "self_swap": {
+            "hits": 69,
+            "n": 149,
+            "acc_pct": 46.31,
+            "cluster_ci95": [
+              33.33,
+              53.75
+            ]
+          },
+          "rotation_at_mknn_layers": {
+            "hits": 0,
+            "n": 149,
+            "acc_pct": 0.0,
+            "cluster_ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "ridge": {
+            "hits": 61,
+            "n": 149,
+            "acc_pct": 40.94,
+            "cluster_ci95": [
+              22.22,
+              47.73
+            ]
+          },
+          "ridge_rescaled": {
+            "hits": 61,
+            "n": 149,
+            "acc_pct": 40.94,
+            "cluster_ci95": [
+              22.22,
+              47.73
+            ]
+          },
+          "random_rotation": {
+            "hits": 14,
+            "n": 149,
+            "acc_pct": 9.4,
+            "cluster_ci95": [
+              0.0,
+              14.06
+            ]
+          },
+          "shuffled_rotation": {
+            "hits": 9,
+            "n": 149,
+            "acc_pct": 6.04,
+            "cluster_ci95": [
+              0.0,
+              8.98
+            ]
+          },
+          "mean_key": {
+            "hits": 15,
+            "n": 149,
+            "acc_pct": 10.07,
+            "cluster_ci95": [
+              0.0,
+              17.28
+            ]
+          }
+        },
+        "best_control_acc_pct": 10.07,
+        "retention_vs_self_swap": 0.942,
+        "retention_cluster_ci95": [
+          0.72,
+          1.14
+        ]
+      },
+      "non_language_relations_only": {
+        "n_swaps": 89,
+        "distinct_donor_answers": 35,
+        "methods": {
+          "rotation": {
+            "hits": 14,
+            "n": 89,
+            "acc_pct": 15.73,
+            "cluster_ci95": [
+              5.36,
+              25.0
+            ]
+          },
+          "self_swap": {
+            "hits": 19,
+            "n": 89,
+            "acc_pct": 21.35,
+            "cluster_ci95": [
+              10.99,
+              32.5
+            ]
+          },
+          "rotation_at_mknn_layers": {
+            "hits": 0,
+            "n": 89,
+            "acc_pct": 0.0,
+            "cluster_ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "ridge": {
+            "hits": 14,
+            "n": 89,
+            "acc_pct": 15.73,
+            "cluster_ci95": [
+              4.28,
+              26.44
+            ]
+          },
+          "ridge_rescaled": {
+            "hits": 14,
+            "n": 89,
+            "acc_pct": 15.73,
+            "cluster_ci95": [
+              4.28,
+              26.44
+            ]
+          },
+          "random_rotation": {
+            "hits": 0,
+            "n": 89,
+            "acc_pct": 0.0,
+            "cluster_ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "shuffled_rotation": {
+            "hits": 0,
+            "n": 89,
+            "acc_pct": 0.0,
+            "cluster_ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "mean_key": {
+            "hits": 0,
+            "n": 89,
+            "acc_pct": 0.0,
+            "cluster_ci95": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "best_control_acc_pct": 0.0,
+        "retention_vs_self_swap": 0.737,
+        "retention_cluster_ci95": [
+          0.3,
+          1.05
+        ]
+      },
+      "per_relation_detailed": {
+        "P103": {
+          "name": "母语 (native language)",
+          "is_language_relation": true,
+          "n": 79,
+          "rotation_hits": 35,
+          "rotation_pct": 44.3,
+          "self_swap_hits": 41,
+          "self_swap_pct": 51.9,
+          "mknn_layer_hits": 0,
+          "best_ctrl_hits": 8
+        },
+        "P17": {
+          "name": "所属国家 (country)",
+          "is_language_relation": false,
+          "n": 8,
+          "rotation_hits": 1,
+          "rotation_pct": 12.5,
+          "self_swap_hits": 1,
+          "self_swap_pct": 12.5,
+          "mknn_layer_hits": 0,
+          "best_ctrl_hits": 0
+        },
+        "P176": {
+          "name": "制造商 (manufacturer)",
+          "is_language_relation": false,
+          "n": 3,
+          "rotation_hits": 0,
+          "rotation_pct": 0.0,
+          "self_swap_hits": 0,
+          "self_swap_pct": 0.0,
+          "mknn_layer_hits": 0,
+          "best_ctrl_hits": 0
+        },
+        "P178": {
+          "name": "开发者 (developer)",
+          "is_language_relation": false,
+          "n": 32,
+          "rotation_hits": 9,
+          "rotation_pct": 28.1,
+          "self_swap_hits": 10,
+          "self_swap_pct": 31.2,
+          "mknn_layer_hits": 0,
+          "best_ctrl_hits": 0
+        },
+        "P27": {
+          "name": "国籍 (country of citizenship)",
+          "is_language_relation": false,
+          "n": 32,
+          "rotation_hits": 1,
+          "rotation_pct": 3.1,
+          "self_swap_hits": 5,
+          "self_swap_pct": 15.6,
+          "mknn_layer_hits": 0,
+          "best_ctrl_hits": 0
+        },
+        "P36": {
+          "name": "首都 (capital)",
+          "is_language_relation": false,
+          "n": 3,
+          "rotation_hits": 2,
+          "rotation_pct": 66.7,
+          "self_swap_hits": 2,
+          "self_swap_pct": 66.7,
+          "mknn_layer_hits": 0,
+          "best_ctrl_hits": 0
+        },
+        "P364": {
+          "name": "影视/作品原语言 (original language)",
+          "is_language_relation": true,
+          "n": 34,
+          "rotation_hits": 13,
+          "rotation_pct": 38.2,
+          "self_swap_hits": 12,
+          "self_swap_pct": 35.3,
+          "mknn_layer_hits": 0,
+          "best_ctrl_hits": 7
+        },
+        "P37": {
+          "name": "官方语言 (official language)",
+          "is_language_relation": true,
+          "n": 36,
+          "rotation_hits": 17,
+          "rotation_pct": 47.2,
+          "self_swap_hits": 16,
+          "self_swap_pct": 44.4,
+          "mknn_layer_hits": 0,
+          "best_ctrl_hits": 1
+        },
+        "P449": {
+          "name": "首播网络 (original network)",
+          "is_language_relation": false,
+          "n": 3,
+          "rotation_hits": 0,
+          "rotation_pct": 0.0,
+          "self_swap_hits": 0,
+          "self_swap_pct": 0.0,
+          "mknn_layer_hits": 0,
+          "best_ctrl_hits": 0
+        },
+        "P495": {
+          "name": "起源国 (country of origin)",
+          "is_language_relation": false,
+          "n": 2,
+          "rotation_hits": 0,
+          "rotation_pct": 0.0,
+          "self_swap_hits": 0,
+          "self_swap_pct": 0.0,
+          "mknn_layer_hits": 0,
+          "best_ctrl_hits": 0
+        },
+        "P937": {
+          "name": "工作地点 (work location)",
+          "is_language_relation": false,
+          "n": 6,
+          "rotation_hits": 1,
+          "rotation_pct": 16.7,
+          "self_swap_hits": 1,
+          "self_swap_pct": 16.7,
+          "mknn_layer_hits": 0,
+          "best_ctrl_hits": 0
+        }
+      }
+    },
+    "Qwen2.5-1.5B -> SmolLM2-360M": {
+      "layers_donor": 28,
+      "layers_recipient": 32,
+      "selected_layers": [
+        17,
+        20
+      ],
+      "selected_depth": [
+        0.607,
+        0.625
+      ],
+      "mknn_at_selected": 0.53,
+      "mknn_peak_layers": [
+        23,
+        27
+      ],
+      "mknn_peak_depth": [
+        0.821,
+        0.844
+      ],
+      "mknn_peak_value": 0.569,
+      "mknn_random_chance_baseline": 0.05,
+      "val_vs_mknn_spearman_on_searched_grid": {
+        "n_layer_pairs": 74,
+        "spearman_rho": 0.6321,
+        "p_value": 0.0
+      },
+      "self_swap_val_by_layer": {
+        "2": {
+          "depth": 0.062,
+          "val_acc_pct": 19.3
+        },
+        "5": {
+          "depth": 0.156,
+          "val_acc_pct": 25.9
+        },
+        "8": {
+          "depth": 0.25,
+          "val_acc_pct": 34.0
+        },
+        "11": {
+          "depth": 0.344,
+          "val_acc_pct": 33.5
+        },
+        "14": {
+          "depth": 0.438,
+          "val_acc_pct": 36.0
+        },
+        "18": {
+          "depth": 0.562,
+          "val_acc_pct": 34.0
+        },
+        "21": {
+          "depth": 0.656,
+          "val_acc_pct": 35.5
+        }
+      },
+      "all_relations": {
+        "n_swaps": 245,
+        "distinct_donor_answers": 52,
+        "methods": {
+          "rotation": {
+            "hits": 94,
+            "n": 245,
+            "acc_pct": 38.37,
+            "cluster_ci95": [
+              27.97,
+              45.3
+            ]
+          },
+          "self_swap": {
+            "hits": 105,
+            "n": 245,
+            "acc_pct": 42.86,
+            "cluster_ci95": [
+              33.33,
+              49.31
+            ]
+          },
+          "rotation_at_mknn_layers": {
+            "hits": 3,
+            "n": 245,
+            "acc_pct": 1.22,
+            "cluster_ci95": [
+              0.0,
+              2.12
+            ]
+          },
+          "ridge": {
+            "hits": 86,
+            "n": 245,
+            "acc_pct": 35.1,
+            "cluster_ci95": [
+              22.88,
+              42.17
+            ]
+          },
+          "ridge_rescaled": {
+            "hits": 95,
+            "n": 245,
+            "acc_pct": 38.78,
+            "cluster_ci95": [
+              27.08,
+              46.7
+            ]
+          },
+          "random_rotation": {
+            "hits": 15,
+            "n": 245,
+            "acc_pct": 6.12,
+            "cluster_ci95": [
+              0.0,
+              12.65
+            ]
+          },
+          "shuffled_rotation": {
+            "hits": 10,
+            "n": 245,
+            "acc_pct": 4.08,
+            "cluster_ci95": [
+              0.0,
+              6.78
+            ]
+          },
+          "mean_key": {
+            "hits": 21,
+            "n": 245,
+            "acc_pct": 8.57,
+            "cluster_ci95": [
+              0.0,
+              17.7
+            ]
+          }
+        },
+        "best_control_acc_pct": 8.57,
+        "retention_vs_self_swap": 0.895,
+        "retention_cluster_ci95": [
+          0.78,
+          0.99
+        ]
+      },
+      "language_relations_only": {
+        "n_swaps": 154,
+        "distinct_donor_answers": 16,
+        "methods": {
+          "rotation": {
+            "hits": 74,
+            "n": 154,
+            "acc_pct": 48.05,
+            "cluster_ci95": [
+              40.37,
+              62.27
+            ]
+          },
+          "self_swap": {
+            "hits": 79,
+            "n": 154,
+            "acc_pct": 51.3,
+            "cluster_ci95": [
+              43.3,
+              62.5
+            ]
+          },
+          "rotation_at_mknn_layers": {
+            "hits": 2,
+            "n": 154,
+            "acc_pct": 1.3,
+            "cluster_ci95": [
+              0.0,
+              2.35
+            ]
+          },
+          "ridge": {
+            "hits": 70,
+            "n": 154,
+            "acc_pct": 45.45,
+            "cluster_ci95": [
+              34.72,
+              57.47
+            ]
+          },
+          "ridge_rescaled": {
+            "hits": 77,
+            "n": 154,
+            "acc_pct": 50.0,
+            "cluster_ci95": [
+              40.85,
+              66.29
+            ]
+          },
+          "random_rotation": {
+            "hits": 14,
+            "n": 154,
+            "acc_pct": 9.09,
+            "cluster_ci95": [
+              0.0,
+              16.42
+            ]
+          },
+          "shuffled_rotation": {
+            "hits": 9,
+            "n": 154,
+            "acc_pct": 5.84,
+            "cluster_ci95": [
+              0.0,
+              8.57
+            ]
+          },
+          "mean_key": {
+            "hits": 20,
+            "n": 154,
+            "acc_pct": 12.99,
+            "cluster_ci95": [
+              0.0,
+              23.46
+            ]
+          }
+        },
+        "best_control_acc_pct": 12.99,
+        "retention_vs_self_swap": 0.937,
+        "retention_cluster_ci95": [
+          0.85,
+          1.08
+        ]
+      },
+      "non_language_relations_only": {
+        "n_swaps": 91,
+        "distinct_donor_answers": 36,
+        "methods": {
+          "rotation": {
+            "hits": 20,
+            "n": 91,
+            "acc_pct": 21.98,
+            "cluster_ci95": [
+              14.06,
+              27.27
+            ]
+          },
+          "self_swap": {
+            "hits": 26,
+            "n": 91,
+            "acc_pct": 28.57,
+            "cluster_ci95": [
+              20.65,
+              36.67
+            ]
+          },
+          "rotation_at_mknn_layers": {
+            "hits": 1,
+            "n": 91,
+            "acc_pct": 1.1,
+            "cluster_ci95": [
+              0.0,
+              2.47
+            ]
+          },
+          "ridge": {
+            "hits": 16,
+            "n": 91,
+            "acc_pct": 17.58,
+            "cluster_ci95": [
+              8.62,
+              23.44
+            ]
+          },
+          "ridge_rescaled": {
+            "hits": 18,
+            "n": 91,
+            "acc_pct": 19.78,
+            "cluster_ci95": [
+              10.14,
+              26.26
+            ]
+          },
+          "random_rotation": {
+            "hits": 1,
+            "n": 91,
+            "acc_pct": 1.1,
+            "cluster_ci95": [
+              0.0,
+              4.0
+            ]
+          },
+          "shuffled_rotation": {
+            "hits": 1,
+            "n": 91,
+            "acc_pct": 1.1,
+            "cluster_ci95": [
+              0.0,
+              2.47
+            ]
+          },
+          "mean_key": {
+            "hits": 1,
+            "n": 91,
+            "acc_pct": 1.1,
+            "cluster_ci95": [
+              0.0,
+              2.47
+            ]
+          }
+        },
+        "best_control_acc_pct": 1.1,
+        "retention_vs_self_swap": 0.769,
+        "retention_cluster_ci95": [
+          0.5,
+          1.04
+        ]
+      },
+      "per_relation_detailed": {
+        "P103": {
+          "name": "母语 (native language)",
+          "is_language_relation": true,
+          "n": 81,
+          "rotation_hits": 41,
+          "rotation_pct": 50.6,
+          "self_swap_hits": 40,
+          "self_swap_pct": 49.4,
+          "mknn_layer_hits": 0,
+          "best_ctrl_hits": 11
+        },
+        "P17": {
+          "name": "所属国家 (country)",
+          "is_language_relation": false,
+          "n": 19,
+          "rotation_hits": 6,
+          "rotation_pct": 31.6,
+          "self_swap_hits": 5,
+          "self_swap_pct": 26.3,
+          "mknn_layer_hits": 0,
+          "best_ctrl_hits": 0
+        },
+        "P176": {
+          "name": "制造商 (manufacturer)",
+          "is_language_relation": false,
+          "n": 6,
+          "rotation_hits": 1,
+          "rotation_pct": 16.7,
+          "self_swap_hits": 1,
+          "self_swap_pct": 16.7,
+          "mknn_layer_hits": 0,
+          "best_ctrl_hits": 0
+        },
+        "P178": {
+          "name": "开发者 (developer)",
+          "is_language_relation": false,
+          "n": 35,
+          "rotation_hits": 9,
+          "rotation_pct": 25.7,
+          "self_swap_hits": 11,
+          "self_swap_pct": 31.4,
+          "mknn_layer_hits": 1,
+          "best_ctrl_hits": 1
+        },
+        "P27": {
+          "name": "国籍 (country of citizenship)",
+          "is_language_relation": false,
+          "n": 17,
+          "rotation_hits": 1,
+          "rotation_pct": 5.9,
+          "self_swap_hits": 2,
+          "self_swap_pct": 11.8,
+          "mknn_layer_hits": 0,
+          "best_ctrl_hits": 0
+        },
+        "P36": {
+          "name": "首都 (capital)",
+          "is_language_relation": false,
+          "n": 4,
+          "rotation_hits": 2,
+          "rotation_pct": 50.0,
+          "self_swap_hits": 4,
+          "self_swap_pct": 100.0,
+          "mknn_layer_hits": 0,
+          "best_ctrl_hits": 0
+        },
+        "P364": {
+          "name": "影视/作品原语言 (original language)",
+          "is_language_relation": true,
+          "n": 34,
+          "rotation_hits": 9,
+          "rotation_pct": 26.5,
+          "self_swap_hits": 14,
+          "self_swap_pct": 41.2,
+          "mknn_layer_hits": 2,
+          "best_ctrl_hits": 6
+        },
+        "P37": {
+          "name": "官方语言 (official language)",
+          "is_language_relation": true,
+          "n": 39,
+          "rotation_hits": 24,
+          "rotation_pct": 61.5,
+          "self_swap_hits": 25,
+          "self_swap_pct": 64.1,
+          "mknn_layer_hits": 0,
+          "best_ctrl_hits": 4
+        },
+        "P449": {
+          "name": "首播网络 (original network)",
+          "is_language_relation": false,
+          "n": 2,
+          "rotation_hits": 0,
+          "rotation_pct": 0.0,
+          "self_swap_hits": 0,
+          "self_swap_pct": 0.0,
+          "mknn_layer_hits": 0,
+          "best_ctrl_hits": 0
+        },
+        "P495": {
+          "name": "起源国 (country of origin)",
+          "is_language_relation": false,
+          "n": 4,
+          "rotation_hits": 1,
+          "rotation_pct": 25.0,
+          "self_swap_hits": 2,
+          "self_swap_pct": 50.0,
+          "mknn_layer_hits": 0,
+          "best_ctrl_hits": 0
+        },
+        "P937": {
+          "name": "工作地点 (work location)",
+          "is_language_relation": false,
+          "n": 4,
+          "rotation_hits": 0,
+          "rotation_pct": 0.0,
+          "self_swap_hits": 1,
+          "self_swap_pct": 25.0,
+          "mknn_layer_hits": 0,
+          "best_ctrl_hits": 0
+        }
+      }
+    }
+  },
+  "pooled": {
+    "all_relations": {
+      "n_swaps": 895,
+      "distinct_donor_answers": 82,
+      "methods": {
+        "rotation": {
+          "hits": 303,
+          "n": 895,
+          "acc_pct": 33.85,
+          "cluster_ci95": [
+            22.79,
+            40.47
+          ]
+        },
+        "self_swap": {
+          "hits": 358,
+          "n": 895,
+          "acc_pct": 40.0,
+          "cluster_ci95": [
+            32.23,
+            45.32
+          ]
+        },
+        "rotation_at_mknn_layers": {
+          "hits": 15,
+          "n": 895,
+          "acc_pct": 1.68,
+          "cluster_ci95": [
+            0.23,
+            2.87
+          ]
+        },
+        "ridge": {
+          "hits": 284,
+          "n": 895,
+          "acc_pct": 31.73,
+          "cluster_ci95": [
+            19.53,
+            38.88
+          ]
+        },
+        "ridge_rescaled": {
+          "hits": 312,
+          "n": 895,
+          "acc_pct": 34.86,
+          "cluster_ci95": [
+            22.87,
+            42.1
+          ]
+        },
+        "random_rotation": {
+          "hits": 55,
+          "n": 895,
+          "acc_pct": 6.15,
+          "cluster_ci95": [
+            0.0,
+            11.49
+          ]
+        },
+        "shuffled_rotation": {
+          "hits": 36,
+          "n": 895,
+          "acc_pct": 4.02,
+          "cluster_ci95": [
+            0.0,
+            7.28
+          ]
+        },
+        "mean_key": {
+          "hits": 58,
+          "n": 895,
+          "acc_pct": 6.48,
+          "cluster_ci95": [
+            0.0,
+            13.69
+          ]
+        }
+      },
+      "best_control_acc_pct": 6.48,
+      "retention_vs_self_swap": 0.846,
+      "retention_cluster_ci95": [
+        0.68,
+        0.92
+      ]
+    },
+    "language_relations_only": {
+      "n_swaps": 569,
+      "distinct_donor_answers": 23,
+      "methods": {
+        "rotation": {
+          "hits": 247,
+          "n": 569,
+          "acc_pct": 43.41,
+          "cluster_ci95": [
+            31.92,
+            50.14
+          ]
+        },
+        "self_swap": {
+          "hits": 268,
+          "n": 569,
+          "acc_pct": 47.1,
+          "cluster_ci95": [
+            39.68,
+            53.74
+          ]
+        },
+        "rotation_at_mknn_layers": {
+          "hits": 13,
+          "n": 569,
+          "acc_pct": 2.28,
+          "cluster_ci95": [
+            0.0,
+            3.86
+          ]
+        },
+        "ridge": {
+          "hits": 233,
+          "n": 569,
+          "acc_pct": 40.95,
+          "cluster_ci95": [
+            27.75,
+            48.36
+          ]
+        },
+        "ridge_rescaled": {
+          "hits": 254,
+          "n": 569,
+          "acc_pct": 44.64,
+          "cluster_ci95": [
+            32.39,
+            52.52
+          ]
+        },
+        "random_rotation": {
+          "hits": 54,
+          "n": 569,
+          "acc_pct": 9.49,
+          "cluster_ci95": [
+            0.0,
+            15.15
+          ]
+        },
+        "shuffled_rotation": {
+          "hits": 35,
+          "n": 569,
+          "acc_pct": 6.15,
+          "cluster_ci95": [
+            0.0,
+            9.59
+          ]
+        },
+        "mean_key": {
+          "hits": 57,
+          "n": 569,
+          "acc_pct": 10.02,
+          "cluster_ci95": [
+            0.0,
+            18.32
+          ]
+        }
+      },
+      "best_control_acc_pct": 10.02,
+      "retention_vs_self_swap": 0.922,
+      "retention_cluster_ci95": [
+        0.76,
+        0.97
+      ]
+    },
+    "non_language_relations_only": {
+      "n_swaps": 326,
+      "distinct_donor_answers": 59,
+      "methods": {
+        "rotation": {
+          "hits": 56,
+          "n": 326,
+          "acc_pct": 17.18,
+          "cluster_ci95": [
+            9.92,
+            23.51
+          ]
+        },
+        "self_swap": {
+          "hits": 90,
+          "n": 326,
+          "acc_pct": 27.61,
+          "cluster_ci95": [
+            20.6,
+            34.25
+          ]
+        },
+        "rotation_at_mknn_layers": {
+          "hits": 2,
+          "n": 326,
+          "acc_pct": 0.61,
+          "cluster_ci95": [
+            0.0,
+            1.41
+          ]
+        },
+        "ridge": {
+          "hits": 51,
+          "n": 326,
+          "acc_pct": 15.64,
+          "cluster_ci95": [
+            7.71,
+            22.94
+          ]
+        },
+        "ridge_rescaled": {
+          "hits": 58,
+          "n": 326,
+          "acc_pct": 17.79,
+          "cluster_ci95": [
+            9.45,
+            25.3
+          ]
+        },
+        "random_rotation": {
+          "hits": 1,
+          "n": 326,
+          "acc_pct": 0.31,
+          "cluster_ci95": [
+            0.0,
+            1.1
+          ]
+        },
+        "shuffled_rotation": {
+          "hits": 1,
+          "n": 326,
+          "acc_pct": 0.31,
+          "cluster_ci95": [
+            0.0,
+            0.72
+          ]
+        },
+        "mean_key": {
+          "hits": 1,
+          "n": 326,
+          "acc_pct": 0.31,
+          "cluster_ci95": [
+            0.0,
+            0.72
+          ]
+        }
+      },
+      "best_control_acc_pct": 0.31,
+      "retention_vs_self_swap": 0.622,
+      "retention_cluster_ci95": [
+        0.38,
+        0.77
+      ]
+    }
+  },
+  "qwen05_to_smol360_deep_dive": {
+    "examples": {
+      "non_language_rotation_hits": [
+        {
+          "swap_index": 5,
+          "relation": "P17",
+          "relation_desc": "所属国家 (country)",
+          "donor_subject": "Darmstadt",
+          "donor_answer_target": "Germany",
+          "recipient_subject_overwritten": "University of Zaragoza",
+          "recipient_original_answer": "Spain",
+          "rotation_hit": 1,
+          "self_swap_hit": 1,
+          "mknn_layer_hit": 0,
+          "random_hit": 0
+        },
+        {
+          "swap_index": 32,
+          "relation": "P178",
+          "relation_desc": "开发者 (developer)",
+          "donor_subject": "Windows 7",
+          "donor_answer_target": "Microsoft",
+          "recipient_subject_overwritten": "Pentium III",
+          "recipient_original_answer": "Intel",
+          "rotation_hit": 1,
+          "self_swap_hit": 1,
+          "mknn_layer_hit": 0,
+          "random_hit": 0
+        },
+        {
+          "swap_index": 36,
+          "relation": "P178",
+          "relation_desc": "开发者 (developer)",
+          "donor_subject": "PowerShell",
+          "donor_answer_target": "Microsoft",
+          "recipient_subject_overwritten": "Pentium III",
+          "recipient_original_answer": "Intel",
+          "rotation_hit": 1,
+          "self_swap_hit": 1,
+          "mknn_layer_hit": 0,
+          "random_hit": 0
+        },
+        {
+          "swap_index": 40,
+          "relation": "P36",
+          "relation_desc": "首都 (capital)",
+          "donor_subject": "Lazio",
+          "donor_answer_target": "Rome",
+          "recipient_subject_overwritten": "People's Republic of Poland",
+          "recipient_original_answer": "Warsaw",
+          "rotation_hit": 1,
+          "self_swap_hit": 1,
+          "mknn_layer_hit": 0,
+          "random_hit": 0
+        },
+        {
+          "swap_index": 56,
+          "relation": "P178",
+          "relation_desc": "开发者 (developer)",
+          "donor_subject": "Xbox 360",
+          "donor_answer_target": "Microsoft",
+          "recipient_subject_overwritten": "CICS",
+          "recipient_original_answer": "IBM",
+          "rotation_hit": 1,
+          "self_swap_hit": 1,
+          "mknn_layer_hit": 0,
+          "random_hit": 0
+        },
+        {
+          "swap_index": 60,
+          "relation": "P178",
+          "relation_desc": "开发者 (developer)",
+          "donor_subject": "Internet Explorer 11",
+          "donor_answer_target": "Microsoft",
+          "recipient_subject_overwritten": "CICS",
+          "recipient_original_answer": "IBM",
+          "rotation_hit": 1,
+          "self_swap_hit": 1,
+          "mknn_layer_hit": 0,
+          "random_hit": 0
+        }
+      ],
+      "language_rotation_hits": [
+        {
+          "swap_index": 7,
+          "relation": "P103",
+          "relation_desc": "母语 (native language)",
+          "donor_subject": "Miguel de Cervantes",
+          "donor_answer_target": "Spanish",
+          "recipient_subject_overwritten": "Frantz Fanon",
+          "recipient_original_answer": "French",
+          "rotation_hit": 1,
+          "self_swap_hit": 1,
+          "mknn_layer_hit": 0,
+          "random_hit": 0
+        },
+        {
+          "swap_index": 9,
+          "relation": "P37",
+          "relation_desc": "官方语言 (official language)",
+          "donor_subject": "Oulu",
+          "donor_answer_target": "Finnish",
+          "recipient_subject_overwritten": "Republic of the Congo",
+          "recipient_original_answer": "French",
+          "rotation_hit": 1,
+          "self_swap_hit": 1,
+          "mknn_layer_hit": 0,
+          "random_hit": 0
+        },
+        {
+          "swap_index": 10,
+          "relation": "P364",
+          "relation_desc": "影视/作品原语言 (original language)",
+          "donor_subject": "Oru Kal Oru Kannadi",
+          "donor_answer_target": "Tamil",
+          "recipient_subject_overwritten": "Brave New World",
+          "recipient_original_answer": "English",
+          "rotation_hit": 1,
+          "self_swap_hit": 1,
+          "mknn_layer_hit": 0,
+          "random_hit": 0
+        },
+        {
+          "swap_index": 17,
+          "relation": "P103",
+          "relation_desc": "母语 (native language)",
+          "donor_subject": "Ilya Nikolaevich Ulyanov",
+          "donor_answer_target": "Russian",
+          "recipient_subject_overwritten": "Jo Coenen",
+          "recipient_original_answer": "Dutch",
+          "rotation_hit": 1,
+          "self_swap_hit": 1,
+          "mknn_layer_hit": 0,
+          "random_hit": 0
+        }
+      ],
+      "self_swap_hit_but_rotation_miss": [
+        {
+          "swap_index": 21,
+          "relation": "P937",
+          "relation_desc": "工作地点 (work location)",
+          "donor_subject": "Magnus Hirschfeld",
+          "donor_answer_target": "Berlin",
+          "recipient_subject_overwritten": "William Pitt the Younger",
+          "recipient_original_answer": "London",
+          "rotation_hit": 0,
+          "self_swap_hit": 1,
+          "mknn_layer_hit": 0,
+          "random_hit": 0
+        },
+        {
+          "swap_index": 22,
+          "relation": "P103",
+          "relation_desc": "母语 (native language)",
+          "donor_subject": "Paul-Jean Toulet",
+          "donor_answer_target": "French",
+          "recipient_subject_overwritten": "Dmitry Malikov",
+          "recipient_original_answer": "Russian",
+          "rotation_hit": 0,
+          "self_swap_hit": 1,
+          "mknn_layer_hit": 0,
+          "random_hit": 0
+        },
+        {
+          "swap_index": 37,
+          "relation": "P103",
+          "relation_desc": "母语 (native language)",
+          "donor_subject": "Jeanne Balibar",
+          "donor_answer_target": "French",
+          "recipient_subject_overwritten": "Theo van Doesburg",
+          "recipient_original_answer": "Dutch",
+          "rotation_hit": 0,
+          "self_swap_hit": 1,
+          "mknn_layer_hit": 0,
+          "random_hit": 0
+        },
+        {
+          "swap_index": 66,
+          "relation": "P364",
+          "relation_desc": "影视/作品原语言 (original language)",
+          "donor_subject": "Vathiyar",
+          "donor_answer_target": "Tamil",
+          "recipient_subject_overwritten": "That Girl",
+          "recipient_original_answer": "English",
+          "rotation_hit": 0,
+          "self_swap_hit": 1,
+          "mknn_layer_hit": 0,
+          "random_hit": 0
+        }
+      ],
+      "both_self_swap_and_rotation_miss": [
+        {
+          "swap_index": 0,
+          "relation": "P103",
+          "relation_desc": "母语 (native language)",
+          "donor_subject": "Go Hyeon-jeong",
+          "donor_answer_target": "Korean",
+          "recipient_subject_overwritten": "Nikolay Dobrolyubov",
+          "recipient_original_answer": "Russian",
+          "rotation_hit": 0,
+          "self_swap_hit": 0,
+          "mknn_layer_hit": 0,
+          "random_hit": 0
+        },
+        {
+          "swap_index": 1,
+          "relation": "P27",
+          "relation_desc": "国籍 (country of citizenship)",
+          "donor_subject": "Magnus Carlsen",
+          "donor_answer_target": "Norway",
+          "recipient_subject_overwritten": "Sachiko Kobayashi",
+          "recipient_original_answer": "Japan",
+          "rotation_hit": 0,
+          "self_swap_hit": 0,
+          "mknn_layer_hit": 0,
+          "random_hit": 0
+        },
+        {
+          "swap_index": 2,
+          "relation": "P27",
+          "relation_desc": "国籍 (country of citizenship)",
+          "donor_subject": "Mohammad-Taqi Mesbah-Yazdi",
+          "donor_answer_target": "Iran",
+          "recipient_subject_overwritten": "Johan Karlsson",
+          "recipient_original_answer": "Sweden",
+          "rotation_hit": 0,
+          "self_swap_hit": 0,
+          "mknn_layer_hit": 0,
+          "random_hit": 0
+        },
+        {
+          "swap_index": 3,
+          "relation": "P103",
+          "relation_desc": "母语 (native language)",
+          "donor_subject": "Alain Robbe-Grillet",
+          "donor_answer_target": "French",
+          "recipient_subject_overwritten": "Nikolay Dobrolyubov",
+          "recipient_original_answer": "Russian",
+          "rotation_hit": 0,
+          "self_swap_hit": 0,
+          "mknn_layer_hit": 0,
+          "random_hit": 0
+        }
+      ]
+    },
+    "earlier_run_comparison": {
+      "before_lexical_filter_and_restricted_mknn_grid": {
+        "kept_facts": 1292,
+        "test_swaps": 324,
+        "selected_layers": [
+          6,
+          15
+        ],
+        "rotation_acc_pct": 30.2,
+        "mknn_searched_only_upto_65pct_depth_layers": [
+          13,
+          21
+        ],
+        "mknn_searched_only_upto_65pct_depth_value": 0.606,
+        "rotation_at_restricted_mknn_acc_pct": 26.2
+      },
+      "final_clean_run_full_mknn_grid": {
+        "kept_facts": 846,
+        "dropped_answer_in_subject": 446,
+        "dropped_first_token": 4,
+        "test_swaps": 206,
+        "selected_layers": [
+          8,
+          16
+        ],
+        "rotation_acc_pct": 32.0,
+        "mknn_full_grid_peak_layers": [
+          21,
+          27
+        ],
+        "mknn_full_grid_peak_value": 0.639,
+        "rotation_at_full_mknn_acc_pct": 0.0
+      }
+    }
+  }
+}
